@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="dashboard-header">
+    <h1>Personal Recommendation Vault: <span class="user-highlight">{{ user.username }}</span></h1>
+    <p>Operational hub tracking custom user state configurations, active favorites arrays, and genre affinity matrices.</p>
+</div>
+
+<section class="marquee-showcase">
+    <h3>🎞️ Live Streaming Watchlist Feed</h3>
+    <div class="marquee-container">
+        <div class="marquee-track">
+            {% for m in user.movie_watchlist %}
+                <img src="{{ m.poster_url }}" alt="{{ m.title }}" class="marquee-poster">
+            {% endfor %}
+            {% for s in user.series_watchlist %}
+                <img src="{{ s.poster_url }}" alt="{{ s.title }}" class="marquee-poster">
+            {% endfor %}
+            
+            {% if not user.movie_watchlist and not user.series_watchlist %}
+                <div class="fallback-banner">Queue items from the matrix grid to activate streaming track showcase loop...</div>
+            {% endif %}
+            
+            {% for m in user.movie_watchlist %}
+                <img src="{{ m.poster_url }}" alt="{{ m.title }}" class="marquee-poster">
+            {% endfor %}
+            {% for s in user.series_watchlist %}
+                <img src="{{ s.poster_url }}" alt="{{ s.title }}" class="marquee-poster">
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="analytics-block">
+    <h2>📊 Profile Affinity Analytics Matrix</h2>
+    <div class="chart-container">
+        <canvas id="genreChart"></canvas>
+    </div>
+</section>
+
+<div class="vault-grid-system">
+    
+    <div class="vault-category-card movie-zone">
+        <h2>🎬 The Movies Segment Node</h2>
+        <hr class="zone-divider">
+        
+        <h3>📋 Watchlist Queue ({{ user.movie_watchlist|length }})</h3>
+        <div class="compact-display-row">
+            {% for m in user.movie_watchlist %}
+            <div class="compact-item">
+                <img src="{{ m.poster_url }}">
+                <h5>{{ m.title }}</h5>
+            </div>
+            {% else %}
+            <p class="empty-msg">No entries saved in Movie Watchlist node.</p>
+            {% endfor %}
+        </div>
+
+        <h3>❤️ Starred Favorites Catalog ({{ user.movie_favorites|length }})</h3>
+        <div class="compact-display-row">
+            {% for m in user.movie_favorites %}
+            <div class="compact-item favorite-glow">
+                <img src="{{ m.poster_url }}">
+                <h5>{{ m.title }}</h5>
+            </div>
+            {% else %}
+            <p class="empty-msg">No items highlighted as absolute favorites yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="vault-category-card tv-zone">
+        <h2>📺 The Series Segment Node</h2>
+        <hr class="zone-divider">
+        
+        <h3>📋 Watchlist Queue ({{ user.series_watchlist|length }})</h3>
+        <div class="compact-display-row">
+            {% for s in user.series_watchlist %}
+            <div class="compact-item">
+                <img src="{{ s.poster_url }}">
+                <h5>{{ s.title }}</h5>
+            </div>
+            {% else %}
+            <p class="empty-msg">No entries saved in Series Watchlist node.</p>
+            {% endfor %}
+        </div>
+
+        <h3>❤️ Starred Favorites Catalog ({{ user.series_favorites|length }})</h3>
+        <div class="compact-display-row">
+            {% for s in user.series_favorites %}
+            <div class="compact-item favorite-glow">
+                <img src="{{ s.poster_url }}">
+                <h5>{{ s.title }}</h5>
+            </div>
+            {% else %}
+            <p class="empty-msg">No items highlighted as absolute favorites yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+    const rawStatsData = {{ genre_stats | tojson }};
+    const chartLabels = Object.keys(rawStatsData);
+    const chartValues = Object.values(rawStatsData);
+
+    const ctx = document.getElementById('genreChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: chartLabels,
+            datasets: [{
+                label: 'Most Watched / Saved Genre Affinity Scale',
+                data: chartValues,
+                backgroundColor: [
+                    'rgba(6, 182, 212, 0.6)',
+                    'rgba(124, 58, 237, 0.6)',
+                    'rgba(239, 68, 68, 0.6)',
+                    'rgba(16, 185, 129, 0.6)',
+                    'rgba(245, 158, 11, 0.6)'
+                ],
+                borderColor: [
+                    '#06b6d4', '#7c3aed', '#ef4444', '#10b981', '#f59e0b'
+                ],
+                borderWidth: 2,
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { color: 'rgba(255,255,255,0.7)', stepSize: 1 },
+                    grid: { color: 'rgba(255,255,255,0.05)' }
+                },
+                x: {
+                    ticks: { color: 'rgba(255,255,255,0.7)' },
+                    grid: { display: false }
+                }
+            },
+            plugins: {
+                legend: { labels: { color: '#ffffff', font: { weight: 'bold' } } }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

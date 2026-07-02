@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - CineMatch</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="display:flex; justify-content:center; align-items:center; height:100vh;">
+    <div class="login-card" style="background:var(--card-bg); padding:3rem; border-radius:12px; width:320px; box-shadow:0 10px 25px rgba(0,0,0,0.3);">
+        <h2 style="margin-top:0; color:var(--accent);">Welcome to CineMatch</h2>
+        {% if error %}<p style="color:#ef4444;">{{ error }}</p>{% endif %}
+        <form method="POST">
+            <div style="margin-bottom:1.5rem;">
+                <label style="display:block; margin-bottom:0.5rem;">Username</label>
+                <input type="text" name="username" required style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #555; background:transparent; color:inherit;">
+            </div>
+            <div style="margin-bottom:1.5rem;">
+                <label style="display:block; margin-bottom:0.5rem;">Password</label>
+                <input type="password" name="password" required style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #555; background:transparent; color:inherit;">
+            </div>
+            <button type="submit" class="btn" style="background:var(--accent); color:white; width:100%; padding:0.8rem; font-weight:bold;">Sign In</button>
+        </form>
+        <p style="font-size:0.85rem; margin-top:1.5rem; opacity:0.6;">Hint: Use admin / password123</p>
+    </div>
+</body>
+</html>

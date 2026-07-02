@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>CineMatch Pro Core</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">🍿 CineMatch Matrix</a>
+        <div class="nav-links">
+            <a href="/?type=movie" class="type-lnk">Movies Block</a>
+            <a href="/?type=tv" class="type-lnk">Series Block</a>
+            <a href="/dashboard">My Dashboard</a>
+            <span class="user-tag">👤 {{ user.username }}</span>
+            <a href="/logout" class="logout-btn">Logout</a>
+            <button id="theme-toggle" class="btn">🌓 Theme</button>
+        </div>
+    </nav>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

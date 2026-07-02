@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="details-view">
+    <div class="details-poster">
+        <img src="{{ item.poster_url }}" alt="">
+    </div>
+    <div class="details-body">
+        <h1>{{ item.title }}</h1>
+        <div class="metadata-row">
+            <span class="badge score">Rating: ⭐ {{ item.rating }}</span>
+            <span class="badge date">Released: {{ item.release_date }}</span>
+            <span class="badge director-tag">Crew Lead: {{ item.director }}</span>
+        </div>
+        
+        <h3>Overview</h3>
+        <p class="overview-para">{{ item.overview }}</p>
+
+        <h3>📋 Genre Tags</h3>
+        <div class="genres-row">
+            {% for g in item.genres %}
+            <span class="genre-pill">{{ g }}</span>
+            {% endfor %}
+        </div>
+
+        <h3>🎭 Star Cast Lineup</h3>
+        <div class="cast-row">
+            {% for actor in item.cast %}
+            <div class="actor-card">
+                {% if actor.profile %}
+                <img src="https://image.tmdb.org/t/p/w185{{ actor.profile }}">
+                {% else %}
+                <div class="profile-placeholder">👤</div>
+                {% endif %}
+                <div class="actor-meta">
+                    <strong>{{ actor.name }}</strong>
+                    <p>as {{ actor.character }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div style="margin-top: 2rem;">
+            <a href="/action/{{ media_type }}/{{ item.id }}/watch" target="_blank" class="btn watch-btn" style="padding: 1rem 2rem; font-size:1.1rem;">Play Official Trailer Sequence</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

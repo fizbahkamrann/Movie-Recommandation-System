@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="block-banner {{ media_type }}-banner">
+    <h1>Viewing Layout: {{ 'MOVIES' if media_type == 'movie' else 'WEB & TV SERIES' }} BLOCK</h1>
+</div>
+
+<section class="filter-panel">
+    <form method="GET" action="/" class="discover-form">
+        <input type="hidden" name="type" value="{{ media_type }}">
+        
+        <div class="filter-group">
+            <label>🧬 Select Specific Genre:</label>
+            <select name="genre">
+                <option value="">-- All Genres --</option>
+                {% for name in genres.keys() %}
+                <option value="{{ name }}" {% if selected_genre == name %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-group search-group">
+            <label>🎬 Star Cast / Director Name:</label>
+            <input type="text" name="person" value="{{ person_search }}" placeholder="e.g., Christopher Nolan, DiCaprio...">
+        </div>
+
+        <button type="submit" class="btn search-btn">Apply Filter Matrix</button>
+        <a href="/?type={{ media_type }}" class="btn clear-btn">Clear</a>
+    </form>
+</section>
+
+<div class="engine-toggles">
+    <a href="/?type={{ media_type }}&filter=content" class="btn toggle-choice {% if filter_type == 'content' %}active-eng{% endif %}">Content-Based Machine</a>
+    <a href="/?type={{ media_type }}&filter=collaborative" class="btn toggle-choice {% if filter_type == 'collaborative' %}active-eng{% endif %}">Collaborative Community Matrix</a>
+</div>
+
+<section class="catalog-section">
+    <h2>Recommended Matches Matrix</h2>
+    <div class="movie-grid">
+        {% for item in recommendations %}
+        <div class="movie-card">
+            <a href="/media/{{ media_type }}/{{ item.id }}">
+                <img src="{{ item.poster_url }}" class="movie-poster">
+            </a>
+            <div class="movie-info">
+                <h3>{{ item.title }}</h3>
+                <span class="rating-badge">⭐ {{ item.rating }} / 10</span>
+                <div class="card-actions">
+                    <a href="/action/{{ media_type }}/{{ item.id }}/watch" target="_blank" class="btn watch-btn">▶ Trailer</a>
+                    <a href="/action/{{ media_type }}/{{ item.id }}/watchlist" class="btn item-btn">+ List</a>
+                    <a href="/action/{{ media_type }}/{{ item.id }}/favorite" class="btn item-btn">❤️ Fav</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
