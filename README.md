@@ -1,6 +1,6 @@
 # Movie-Recommandation-System
-In this project I have created a Movie Recommandation system which is called Cine Match Matrix that works on the all 4 pillars of OOP in the backend, for the fontend coding I have used html CSS and java script. 
-For the movie data base I have used The Movie data base API.
+<n>In this project I have created a Movie Recommandation system which is called Cine Match Matrix that works on the all 4 pillars of OOP in the backend, for the fontend coding I have used html CSS and java script. </n> 
+<n>For the movie data base I have used The Movie data base API.</n>
 At first you have to logged in. 
 This will help the system to store the history of the user.
 After logging in you will see two seperate blocks one for movies and other for series.
